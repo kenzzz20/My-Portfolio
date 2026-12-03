@@ -19,7 +19,7 @@
         @foreach ($items as $c)
             <button
                 type="button"
-                x-on:click="open = true; src = @js(asset($c['image'])); title = @js($c['name']); issuer = @js($c['issuer'])"
+                x-on:click="open = true; src = '{{ asset($c['image']) }}'; title = @js($c['name']); issuer = @js($c['issuer'])"
                 style="animation-delay: {{ $loop->index * 70 }}ms"
                 class="cert-card group relative flex flex-col overflow-hidden rounded-2xl border border-base-content/10
                        bg-base-200/40 text-left backdrop-blur transition-all duration-300 ease-out
