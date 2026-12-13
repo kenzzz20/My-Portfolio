@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="csrf-token" content="JTD4x8xnx5lNDXjWhQ4vGYkOi4HsDDpxEg2cwfsT">
+    <meta name="csrf-token" content="UsCLM0p4cEaETTMMoRSBGy4kMKVDVkcORuzL3RaF">
     <title>Experience · Kenneth Malinao</title>
     <meta name="description"
         content="Full-Stack Web Developer &amp; UI Designer — Laravel, Tailwind CSS, Alpine.js, MySQL.">
@@ -108,7 +108,7 @@
 .font-instrument-sans {
   font-family: var(--font-instrument-sans);
 }
-</style>    <link rel="preload" as="style" href="../build/assets/app-CtEnj-Il.css" /><link rel="modulepreload" as="script" href="../build/assets/app-Dr67-uCa.js" /><link rel="stylesheet" href="../build/assets/app-CtEnj-Il.css" /><script type="module" src="../build/assets/app-Dr67-uCa.js"></script>
+</style>    <link rel="preload" as="style" href="../build/assets/app-BJdWUhs6.css" /><link rel="modulepreload" as="script" href="../build/assets/app-D5gnN-6U.js" /><link rel="stylesheet" href="../build/assets/app-BJdWUhs6.css" /><script type="module" src="../build/assets/app-D5gnN-6U.js"></script>
     <style>
         /* Theme wipe animation */
         ::view-transition-old(root),
@@ -775,38 +775,6 @@
             el.querySelectorAll('[data-close-overlay]').forEach(btn => btn.addEventListener('click', () => o.close()));
             return o;
         }
-
-        // ---------- Viewers ----------
-        (() => {
-            const box = $('v-avatars'), countEl = $('v-count'), noun = $('v-noun');
-            let id = '';
-            try { id = localStorage.getItem('vid') || (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)); localStorage.setItem('vid', id); } catch (e) { id = String(Math.random()).slice(2); }
-
-            const render = (count, avatars) => {
-                countEl.textContent = count; noun.textContent = count === 1 ? 'person' : 'people';
-                box.replaceChildren(...avatars.map(a => {
-                    const s = document.createElement('span');
-                    s.className = 'flex h-6 w-6 items-center justify-center rounded-full border-2 border-base-100 text-[10px] font-semibold text-white';
-                    s.style.background = a.color; s.textContent = a.initials;
-                    return s;
-                }));
-            };
-            render(1, [{ initials: id.slice(0, 2).toUpperCase(), color: '#22c55e' }]);
-
-            const beat = async () => {
-                try {
-                    const res = await fetch('/presence', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content },
-                        body: JSON.stringify({ id }),
-                    });
-                    if (!res.ok) return;
-                    const j = await res.json();
-                    render(j.count, j.avatars);
-                } catch (e) { }
-            };
-            beat(); setInterval(beat, 30000);
-        })();
 
         // ---------- Alt+K: Ask anything ----------
         (() => {

@@ -12,6 +12,13 @@ foreach ([
     Route::view("/$page", $page)->name($page);
 }
 
+Route::get('/projects/{slug}', function (string $slug) {
+    $project = collect(config('portfolio.projects'))->firstWhere('slug', $slug);
+    abort_unless($project, 404);
+
+    return view('projects', compact('project'));
+})->name('project.show');
+
 Route::get('/posts/{slug}', function (string $slug) {
     $post = collect(config('portfolio.posts'))->firstWhere('slug', $slug);
     abort_unless($post, 404);

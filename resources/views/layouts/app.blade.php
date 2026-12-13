@@ -525,38 +525,6 @@
             return o;
         }
 
-        // ---------- Viewers ----------
-        (() => {
-            const box = $('v-avatars'), countEl = $('v-count'), noun = $('v-noun');
-            let id = '';
-            try { id = localStorage.getItem('vid') || (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)); localStorage.setItem('vid', id); } catch (e) { id = String(Math.random()).slice(2); }
-
-            const render = (count, avatars) => {
-                countEl.textContent = count; noun.textContent = count === 1 ? 'person' : 'people';
-                box.replaceChildren(...avatars.map(a => {
-                    const s = document.createElement('span');
-                    s.className = 'flex h-6 w-6 items-center justify-center rounded-full border-2 border-base-100 text-[10px] font-semibold text-white';
-                    s.style.background = a.color; s.textContent = a.initials;
-                    return s;
-                }));
-            };
-            render(1, [{ initials: id.slice(0, 2).toUpperCase(), color: '#22c55e' }]);
-
-            const beat = async () => {
-                try {
-                    const res = await fetch('/presence', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content },
-                        body: JSON.stringify({ id }),
-                    });
-                    if (!res.ok) return;
-                    const j = await res.json();
-                    render(j.count, j.avatars);
-                } catch (e) { }
-            };
-            beat(); setInterval(beat, 30000);
-        })();
-
         // ---------- Alt+K: Ask anything ----------
         (() => {
             const el = $('ask'), form = $('ask-form'), input = $('ask-input'), wait = $('ask-wait'), asked = $('ask-asked'), status = $('ask-status'), line = $('ask-line'), end = $('ask-end');
