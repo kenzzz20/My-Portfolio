@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="csrf-token" content="azdaHpR8atUmWHyQGtk8oGkUg7TPbn2XM7C67gWc">
+    <meta name="csrf-token" content="IYbo7gM3e1BASLcuttCZokX2Prbs43ClojhI0sVy">
     <title>Kenneth Malinao · Kenneth Malinao</title>
     <meta name="description"
         content="Full-Stack Web Developer &amp; UI Designer — Laravel, Tailwind CSS, Alpine.js, MySQL.">
@@ -445,8 +445,8 @@
             const homeEl = document.querySelector('aside a[href], header a[href]');
             if (homeEl && homeEl.href) {
                 try {
-                    const base = homeEl.href.endsWith('/') ? homeEl.href : homeEl.href + '/';
-                    return new URL(clean, base).href;
+                    const rootUrl = new URL('.', homeEl.href);
+                    return new URL(clean, rootUrl).href;
                 } catch (e) {}
             }
             return clean;
@@ -480,7 +480,7 @@
                     class="relative aspect-video cursor-pointer overflow-hidden bg-base-200"
                 >
                     <img
-                        src="images/Projects/VMS/login_VMS_system.png"
+                        src="./images/Projects/VMS/login_VMS_system.png"
                         alt="Jail Visitor Management System"
                         loading="lazy"
                         class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
@@ -523,7 +523,7 @@
                     class="relative aspect-video cursor-pointer overflow-hidden bg-base-200"
                 >
                     <img
-                        src="images/Projects/Portfolio/portfolio_1.png"
+                        src="./images/Projects/Portfolio/portfolio_1.png"
                         alt="Minimalist Developer Portfolio"
                         loading="lazy"
                         class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
@@ -566,7 +566,7 @@
                     class="relative aspect-video cursor-pointer overflow-hidden bg-base-200"
                 >
                     <img
-                        src="images/Projects/Flowspace/login_flowspace_system.png"
+                        src="./images/Projects/Flowspace/login_flowspace_system.png"
                         alt="FlowSpace"
                         loading="lazy"
                         class="h-full w-full object-cover transition duration-500 group-hover:scale-105"

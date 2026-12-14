@@ -8,8 +8,8 @@
             const homeEl = document.querySelector('aside a[href], header a[href]');
             if (homeEl && homeEl.href) {
                 try {
-                    const base = homeEl.href.endsWith('/') ? homeEl.href : homeEl.href + '/';
-                    return new URL(clean, base).href;
+                    const rootUrl = new URL('.', homeEl.href);
+                    return new URL(clean, rootUrl).href;
                 } catch (e) {}
             }
             return clean;
@@ -38,6 +38,7 @@
     <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         @foreach ($items as $p)
             @php
+                // Plain relative path para sa modal JSON (walang http://127.0.0.1:8000)
                 $shots = collect($p['screenshots'] ?? [['label' => 'Preview', 'src' => $p['image']]])
                     ->map(fn ($s) => [
                         'label' => $s['label'],
@@ -65,7 +66,7 @@
                     class="relative aspect-video cursor-pointer overflow-hidden bg-base-200"
                 >
                     <img
-                        src="{{ str_starts_with($p['image'], 'http') ? $p['image'] : ltrim($p['image'], '/') }}"
+                        src="{{ str_starts_with($p['image'], 'http') ? $p['image'] : asset(ltrim($p['image'], '/')) }}"
                         alt="{{ $p['title'] }}"
                         loading="lazy"
                         class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
