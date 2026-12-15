@@ -6,7 +6,7 @@
         'MySQL'              => ['mysql',          '4479A1'],
         'REST APIs'          => ['postman',        'FF6C37'],
         'Tailwind CSS'       => ['tailwindcss',    '06B6D4'],
-        'daisyUI'            => ['daisyui',        '5A0EF8'],
+        'daisyUI'            => ['daisyui',        'FFBE00'],
         'Alpine.js'          => ['alpinedotjs',    '8BC0D0'],
         'Blade'              => ['laravel',        'FF2D20'],
         'Vite'               => ['vite',           '646CFF'],

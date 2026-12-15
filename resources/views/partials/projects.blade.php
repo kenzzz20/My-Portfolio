@@ -72,7 +72,7 @@
                         class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     >
                     @if (!empty($p['badge']))
-                        <div class="badge badge-sm absolute bottom-3 left-3 border-white/10 bg-black/50 text-white">{{ $p['badge'] }}</div>
+                        <div class="badge badge-sm absolute bottom-3 left-3 border-white/15 bg-[#0f172a]/75 text-white backdrop-blur">{{ $p['badge'] }}</div>
                     @endif
                 </figure>
 
@@ -111,7 +111,7 @@
             x-show="activeProject !== null"
             x-transition.opacity.duration.200ms
             style="display: none;"
-            class="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 backdrop-blur-sm sm:p-6"
+            class="fixed inset-0 z-50 flex items-center justify-center bg-[#0f172a]/80 p-3 backdrop-blur-sm sm:p-6"
             @click.self="closeProject()"
         >
             <div

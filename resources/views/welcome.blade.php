@@ -121,12 +121,7 @@
 
 @if ($github)
     <x-section num="07" title="github">
-        <div class="mb-3 flex justify-end">
-            <a href="https://github.com/{{ $github }}" target="_blank" rel="noreferrer" class="link link-hover font-mono text-sm">{{ '@' . strtoupper($github) }} ↗</a>
-        </div>
-        <div class="overflow-x-auto rounded-xl border border-base-content/10 bg-base-200/40 p-4">
-            <img src="https://ghchart.rshah.org/{{ $github }}" alt="GitHub contributions" class="w-full min-w-[640px]" loading="lazy">
-        </div>
+        @include('partials.github', ['github' => $github])
     </x-section>
 @endif
 
